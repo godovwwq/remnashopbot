@@ -55,6 +55,11 @@ jobs:
           fi
           node scripts/generate-audio.mjs all
 
+      # Music API ElevenLabs требует платный тариф: на бесплатном ставится
+      # синтезированный саунд-трек scripts/make-score.mjs.
+      - name: Procedural score fallback
+        run: node scripts/make-score.mjs
+
       - name: Review stills
         run: |
           mkdir -p out

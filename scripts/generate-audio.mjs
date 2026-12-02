@@ -353,5 +353,13 @@ console.log(
 if (manifest.warnings.length > 0) {
   console.log(`Предупреждения (${manifest.warnings.length}):`);
   manifest.warnings.forEach((message) => console.log(`  - ${message}`));
-  process.exitCode = 2;
 }
+
+// Сборка падает только когда звуковой слой пропал целиком: без реплик
+// нет и субтитров. Отсутствие музыки или части эффектов не критично —
+// procedural fallback (make-score.mjs) добьёт музыку, остальное не блокирует.
+if (manifest.voice.length === 0) {
+  console.error("Озвучка не сгенерирована вовсе — остановка.");
+  process.exit(2);
+}
+
