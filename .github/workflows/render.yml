@@ -7,6 +7,17 @@ on:
         description: "Перегенерировать весь звук (тратит кредиты ElevenLabs)"
         type: boolean
         default: false
+  push:
+    branches: [prizrak-ep01]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/render.yml"
+
+concurrency:
+  group: render-episode
+  cancel-in-progress: false
 
 jobs:
   render:
