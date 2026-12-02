@@ -50,10 +50,10 @@ jobs:
           FORCE: ${{ inputs.force_audio && '1' || '0' }}
         run: |
           if [ -z "$ELEVENLABS_API_KEY" ]; then
-            echo "::warning::Секрет ELEVENLABS_API_KEY не задан — ролик соберётся без звука."
-          else
-            node scripts/generate-audio.mjs all || echo "::warning::Часть звука не сгенерировалась, см. лог выше."
+            echo "::error::Нет секрета ELEVENLABS_API_KEY. Settings > Secrets and variables > Actions > New repository secret, имя ELEVENLABS_API_KEY. Без него ролик соберётся без озвучки и саунд-дизайна, поэтому сборка остановлена."
+            exit 1
           fi
+          node scripts/generate-audio.mjs all
 
       - name: Review stills
         run: |
