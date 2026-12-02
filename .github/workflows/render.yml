@@ -1,0 +1,74 @@
+name: Render episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_audio:
+        description: "Перегенерировать весь звук (тратит кредиты ElevenLabs)"
+        type: boolean
+        default: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      # Готовый звук кешируется по тексту сценария: правки монтажа не тратят кредиты.
+      - name: Restore generated audio
+        id: audio-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/audio
+            src/manifest.json
+          key: audio-${{ hashFiles('src/episode.json') }}
+
+      - name: Generate voice, sfx and music
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FORCE: ${{ inputs.force_audio && '1' || '0' }}
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then
+            echo "::warning::Секрет ELEVENLABS_API_KEY не задан — ролик соберётся без звука."
+          else
+            node scripts/generate-audio.mjs all || echo "::warning::Часть звука не сгенерировалась, см. лог выше."
+          fi
+
+      - name: Review stills
+        run: |
+          mkdir -p out
+          npx remotion still src/index.ts TikTokVideo out/s1-hook.png --frame=90
+          npx remotion still src/index.ts TikTokVideo out/s1-message.png --frame=500
+          npx remotion still src/index.ts TikTokVideo out/s2-arrest.png --frame=1140
+          npx remotion still src/index.ts TikTokVideo out/s3-interrogation.png --frame=1900
+          npx remotion still src/index.ts TikTokVideo out/s4-corridor.png --frame=2500
+          npx remotion still src/index.ts TikTokVideo out/s5-choice.png --frame=3420
+
+      - name: Render MP4 (1080x1920, 60 fps)
+        run: npx remotion render src/index.ts TikTokVideo out/episode-01.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prizrak-episode-01
+          path: |
+            out/episode-01.mp4
+            out/*.png
+            src/manifest.json
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-audio
+          path: public/audio
+          retention-days: 30
+          if-no-files-found: ignore

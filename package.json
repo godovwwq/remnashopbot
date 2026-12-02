@@ -1,0 +1,31 @@
+{
+  "name": "protokol-prizrak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ПРОТОКОЛ: ПРИЗРАК, эпизод 01. Вертикальное видео 1080x1920, 60 fps.",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "studio": "remotion studio src/index.ts",
+    "audio": "node scripts/generate-audio.mjs all",
+    "audio:voice": "node scripts/generate-audio.mjs voice",
+    "audio:sfx": "node scripts/generate-audio.mjs sfx",
+    "audio:music": "node scripts/generate-audio.mjs music",
+    "still": "remotion still src/index.ts TikTokVideo out/frame.png --frame=900",
+    "render": "remotion render src/index.ts TikTokVideo out/episode-01.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/player": "4.0.548",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.548",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}

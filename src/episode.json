@@ -1,0 +1,181 @@
+{
+  "voices": {
+    "narrator": {
+      "label": "Рассказчик",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "fallback": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.4,
+      "similarity": 0.75
+    },
+    "hero": {
+      "label": "Призрак",
+      "voiceId": "auto:male-young",
+      "fallback": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.35,
+      "similarity": 0.75
+    },
+    "state": {
+      "label": "Представитель государства",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "fallback": "onwK4e9ZLuTAKqWW03F9",
+      "stability": 0.75,
+      "similarity": 0.8
+    },
+    "viewer": {
+      "label": "Голос зрителя",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "fallback": "EXAVITQu4vr4xnSDxMaL",
+      "stability": 0.3,
+      "similarity": 0.75
+    }
+  },
+  "lines": [
+    {
+      "id": "n1",
+      "speaker": "narrator",
+      "at": 1.2,
+      "gap": 0.3,
+      "tags": "[low, ominous, cinematic trailer voice]",
+      "text": "Три года он оставался невидимым. Его настоящее имя никто не знал. В сети его называли Призраком."
+    },
+    {
+      "id": "n2",
+      "speaker": "narrator",
+      "at": 10.6,
+      "gap": 0.3,
+      "tags": "[low, grave, slow]",
+      "text": "Но однажды он допустил всего одну ошибку. И этого оказалось достаточно."
+    },
+    {
+      "id": "h0",
+      "speaker": "hero",
+      "at": 19.3,
+      "gap": 0.3,
+      "tags": "[whispers, shaken]",
+      "text": "Чёрт…"
+    },
+    {
+      "id": "s1",
+      "speaker": "state",
+      "at": 28.2,
+      "gap": 0.3,
+      "tags": "[cold, slow, flat, emotionless, authority]",
+      "text": "Ты можешь провести следующие двадцать лет в тюрьме."
+    },
+    {
+      "id": "s2",
+      "speaker": "state",
+      "at": 28.2,
+      "gap": 0.3,
+      "tags": "[cold, slow, flat, emotionless, authority]",
+      "text": "Или работать на нас."
+    },
+    {
+      "id": "h1",
+      "speaker": "hero",
+      "at": 33.6,
+      "gap": 0.35,
+      "tags": "[calm, wary, confident]",
+      "text": "А если я откажусь?"
+    },
+    {
+      "id": "s3",
+      "speaker": "state",
+      "at": 35.4,
+      "gap": 0.3,
+      "tags": "[cold, slow, flat, emotionless, authority]",
+      "text": "Тогда у тебя не будет выбора."
+    },
+    {
+      "id": "h2",
+      "speaker": "hero",
+      "at": 38.9,
+      "gap": 0.5,
+      "tags": "[calm, resigned, quiet confidence]",
+      "text": "Ладно. Я согласен."
+    },
+    {
+      "id": "n3",
+      "speaker": "narrator",
+      "at": 40.3,
+      "gap": 0.3,
+      "tags": "[low, ominous, a hint of intrigue]",
+      "text": "Но Призрак согласился не потому, что испугался. Он уже искал способ сбежать."
+    },
+    {
+      "id": "v1",
+      "speaker": "viewer",
+      "at": 50.4,
+      "gap": 0.3,
+      "tags": "[energetic, confident, speaking directly to the audience]",
+      "text": "Но теперь решать вам. Как должен поступить Призрак? Сбежать или узнать, зачем он на самом деле понадобился государству?"
+    }
+  ],
+  "sfx": [
+    { "id": "hum", "at": 0, "duration": 10, "loop": true, "gainDb": -24, "prompt": "Low server room hum with a faint electronic fan whine and soft digital beeps, continuous ambience" },
+    { "id": "glitch_title", "at": 0.15, "duration": 1, "gainDb": -10, "prompt": "Short harsh digital glitch stutter with a static burst, cinematic title sting" },
+    { "id": "whoosh_city", "at": 1, "duration": 1.5, "gainDb": -9, "prompt": "Fast cinematic whoosh rushing forward, air movement with rising pitch" },
+    { "id": "keys", "at": 3.2, "duration": 4, "gainDb": -12, "prompt": "Fast mechanical keyboard typing, clicky switches, close microphone" },
+    { "id": "beeps", "at": 5.4, "duration": 1.5, "gainDb": -14, "prompt": "Quiet electronic sonar blips and data processing beeps" },
+    { "id": "glitch_msg", "at": 8, "duration": 1.2, "gainDb": -3, "prompt": "Sharp loud digital glitch, corrupted data burst with bitcrush and static, alarming" },
+    { "id": "metal_hit", "at": 10, "duration": 1.6, "gainDb": -2, "prompt": "Single heavy metallic impact with a long dark reverb tail, cinematic" },
+    { "id": "steps_tactical", "at": 12, "duration": 2.2, "gainDb": -8, "prompt": "Several tactical boots running fast along a hallway, heavy gear rattle, approaching" },
+    { "id": "door_kick", "at": 14, "duration": 1.3, "gainDb": -2, "prompt": "Door kicked open with a violent crash, wood and metal bang, cinematic" },
+    { "id": "shouts", "at": 14.6, "duration": 2.6, "gainDb": -12, "prompt": "Muffled men shouting commands inside a building, panic, radio chatter, distant" },
+    { "id": "cuffs", "at": 18, "duration": 0.9, "gainDb": -3, "prompt": "Metal handcuffs ratcheting and clicking shut, close and crisp" },
+    { "id": "heartbeat_1", "at": 19, "duration": 2.5, "gainDb": -10, "prompt": "Deep slow heartbeat thump, dark cinematic, sub heavy" },
+    { "id": "whoosh_room", "at": 22, "duration": 1.2, "gainDb": -10, "prompt": "Soft dark whoosh transition that fades into silence" },
+    { "id": "room_tone", "at": 22, "duration": 17, "loop": true, "gainDb": -26, "prompt": "Quiet interrogation room tone, faint fluorescent lamp hum, empty concrete space" },
+    { "id": "door_creak", "at": 24, "duration": 1.8, "gainDb": -9, "prompt": "Heavy metal door creaking open slowly in a quiet room" },
+    { "id": "steps_room", "at": 24.4, "duration": 1.8, "gainDb": -10, "prompt": "Slow dress shoes footsteps on a concrete floor, measured, quiet room" },
+    { "id": "folder", "at": 26.2, "duration": 0.8, "gainDb": -6, "prompt": "Thin paper folder placed on a metal table, soft slap with metallic resonance" },
+    { "id": "whoosh_walk", "at": 39, "duration": 1.2, "gainDb": -9, "prompt": "Fast cinematic whoosh transition with a digital tail" },
+    { "id": "impact_agree", "at": 39.5, "syncLine": "h2", "syncEdge": "end", "syncOffset": -0.2, "duration": 2, "gainDb": -2, "prompt": "Low cinematic impact boom with sub bass and a long tail" },
+    { "id": "steps_corridor", "at": 39.8, "duration": 3.4, "gainDb": -11, "prompt": "Escorted footsteps and a faint chain jingle in a long concrete corridor with echo" },
+    { "id": "lock", "at": 42.2, "duration": 1.6, "gainDb": -7, "prompt": "Electronic door lock keypad beeps then a heavy magnetic lock release clunk" },
+    { "id": "sub_swell", "at": 44, "duration": 4, "gainDb": -14, "prompt": "Rising sub bass swell and tension drone building toward a hit" },
+    { "id": "heartbeat_2", "at": 44.3, "duration": 2.5, "gainDb": -11, "prompt": "Deep slow heartbeat thump, dark cinematic, sub heavy" },
+    { "id": "hit_smirk", "at": 48, "duration": 1.5, "gainDb": -3, "prompt": "Sudden deep cinematic impact then dead silence, short" },
+    { "id": "beeps_end", "at": 59.0, "duration": 0.8, "gainDb": -4, "prompt": "Two short clean electronic beeps" },
+    { "id": "bass_end", "at": 59.3, "duration": 1.5, "gainDb": -2, "prompt": "Single deep bass drop hit with sub, then silence" }
+  ],
+  "music": {
+    "chunks": [
+      {
+        "label": "00:00-00:10 Dark Electronic Investigation",
+        "text": "[Intro] Instrumental. Dark electronic investigation, low synth pulse, atmospheric textures, digital clicks.",
+        "duration_ms": 10000,
+        "positive_styles": ["dark electronic", "cyber thriller", "105 BPM", "low synth pulse", "atmospheric textures", "digital clicks", "instrumental"],
+        "negative_styles": ["vocals", "lyrics", "happy", "acoustic guitar"]
+      },
+      {
+        "label": "00:10-00:22 Hybrid Action Trailer",
+        "text": "[Impact] Instrumental. Sudden cinematic impact then powerful hybrid trailer percussion, aggressive, urgent.",
+        "duration_ms": 12000,
+        "positive_styles": ["hybrid action trailer", "cinematic impact", "trailer percussion", "aggressive", "110 BPM", "instrumental"],
+        "negative_styles": ["vocals", "lyrics", "soft", "happy"]
+      },
+      {
+        "label": "00:22-00:39 Dark Ambient Suspense",
+        "text": "[Suspense] Instrumental. Dark ambient, deep sub bass, barely audible pulse, cold space.",
+        "duration_ms": 17000,
+        "positive_styles": ["dark ambient", "suspense", "deep sub bass", "faint pulse", "cold atmosphere", "instrumental"],
+        "negative_styles": ["vocals", "lyrics", "drums", "happy"]
+      },
+      {
+        "label": "00:39-00:51 Cyber Thriller Pulse",
+        "text": "[Build] Instrumental. Tense electronic thriller, accelerating rhythm, pulsing bass.",
+        "duration_ms": 12000,
+        "positive_styles": ["cyber thriller", "electronic thriller", "accelerating rhythm", "pulsing bass", "110 BPM", "instrumental"],
+        "negative_styles": ["vocals", "lyrics", "happy", "acoustic"]
+      },
+      {
+        "label": "00:51-01:00 Minimal Electronic Tension",
+        "text": "[Outro] Instrumental. Minimal electronic tension, sparse pulses, unresolved.",
+        "duration_ms": 9000,
+        "positive_styles": ["minimal electronic", "tension", "sparse pulses", "unresolved", "instrumental"],
+        "negative_styles": ["vocals", "lyrics", "happy", "full drums"]
+      }
+    ]
+  }
+}
