@@ -5,7 +5,7 @@ import { FONT_MONO } from "../fonts";
 import { rand, typed } from "../fx";
 import { Corridor, DataStream, EyeShot, Officer } from "../scenes_a";
 import { FlashT, GlitchT, mix, p, shakeXY } from "../tfx";
-import { ACT, BLAST } from "./content";
+import { ACT, BLAST, realActStart } from "./content";
 import {
   CYAN,
   Dim,
@@ -1024,8 +1024,9 @@ const TARGETS = [
 
 export const Montage: FC<{ t: number }> = ({ t }) => {
   const shotLen = 1.9;
-  const index = Math.min(3, Math.floor((t - ACT.montage) / shotLen));
-  const u = t - ACT.montage - shotLen * index;
+  const montageStart = realActStart("montage");
+  const index = Math.min(3, Math.floor((t - montageStart) / shotLen));
+  const u = t - montageStart - shotLen * index;
   const target = TARGETS[index];
   const progress = p(u, 0.1, 1.4, lin);
 
@@ -1062,7 +1063,8 @@ export const Montage: FC<{ t: number }> = ({ t }) => {
 /* ------------------------------------------------------------------ */
 
 export const Finale: FC<{ t: number }> = ({ t }) => {
-  const left = 14 - (t - ACT.finale);
+  const finaleStart = realActStart("finale");
+  const left = 14 - (t - finaleStart);
   const timerColor = left > 5 ? YELLOW : RED;
   const blink = left < 3 && Math.floor(t * 6) % 2 === 0 ? 0.35 : 1;
   const f = Math.floor(t * 60);

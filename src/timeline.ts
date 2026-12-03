@@ -64,7 +64,7 @@ export const isSpeaking = (speaker: Speaker, t: number): boolean =>
 const h2Line = planned.find((item) => item.line.id === "h2");
 
 export const S4_START = Math.min(47, Math.max(39, (h2Line?.end ?? 39) + 0.25));
-export const S4_END = 51;
+export const S4_END = realStart("v1", 51);
 
 /** номинальное время сценария (39–51) → реальное время в ролике */
 export const toReal4 = (nominal: number): number =>
@@ -73,3 +73,14 @@ export const toReal4 = (nominal: number): number =>
 /** реальное время в ролике → номинальное время сцены 4 */
 export const toNominal4 = (real: number): number =>
   39 + ((real - S4_START) * 12) / (S4_END - S4_START);
+
+
+/** Реальное время старта реплики по id, либо fallback из сценария. */
+export const realStart = (id: string, fallback: number): number =>
+  planned.find((item) => item.line.id === id)?.start ?? fallback;
+
+/** Реальная продолжительность эпизода: конец последней реплики + запас. */
+export const realTotalSeconds = (): number => {
+  const last = planned[planned.length - 1];
+  return last ? last.end + 1.5 : TOTAL_SECONDS;
+};

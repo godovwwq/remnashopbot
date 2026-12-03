@@ -64,3 +64,21 @@ export const startOf = (id: string, fallback: number): number =>
 
 export const endOf = (id: string, fallback: number): number =>
   planned.find((item) => item.line.id === id)?.end ?? fallback;
+
+/** Реальное начало акта: время первой реплики акта из манифеста, либо
+ * запланированная секунда, если озвучки ещё нет. */
+export const realActStart = (name: keyof typeof ACT): number => {
+  const lineId = ACT_LINE[name];
+  if (!lineId) {
+    return ACT[name];
+  }
+  const plannedLine = planned.find((item) => item.line.id === lineId);
+  return plannedLine?.start ?? ACT[name];
+};
+
+/** Реальная продолжительность всего эпизода: конец последней реплики плюс
+ * запас на финальную тишину, либо TOTAL_SECONDS. */
+export const realTotalSeconds = (): number => {
+  const last = planned[planned.length - 1];
+  return last ? last.end + 1.5 : TOTAL_SECONDS;
+};

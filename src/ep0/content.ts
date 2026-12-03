@@ -30,6 +30,21 @@ export const ACT = {
   end: 106,
 } as const;
 
+/** Какая реплика начинает акт. Если манифест есть — акт стартует с реального
+ * времени этой реплики, а не с запланированной секунды. */
+export const ACT_LINE: Record<keyof typeof ACT, string | null> = {
+  hook: "n0",
+  floor: "n1",
+  forum: "n3",
+  orders: "n6",
+  breach: "n9",
+  car: "s0",
+  base: "s1",
+  montage: "n12",
+  finale: "n13",
+  end: null,
+};
+
 /** Секунда, когда таймер доходит до нуля: ошибка и обрыв. */
 export const BLAST = 100.5;
 

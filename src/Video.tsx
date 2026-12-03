@@ -6,25 +6,30 @@ import { FPS } from "./content";
 import { Grade, Grain, Scanlines } from "./fx";
 import { SceneOne, SceneTwo } from "./scenes_a";
 import { SceneFive, SceneFour, SceneThree } from "./scenes_b";
-import { S4_START, toNominal4 } from "./timeline";
+import { realStart, S4_START, S4_END, toNominal4 } from "./timeline";
 
 /**
- * ПРОТОКОЛ: ПРИЗРАК, эпизод 01. Монтаж идёт по секундам сценария:
- * 0:00 предыстория → 0:10 задержание → 0:22 допрос → 0:39 коридор → 0:51 выбор зрителя.
+ * ПРОТОКОЛ: ПРИЗРАК, эпизод 01. Монтаж идёт по реальным таймингам озвучки
+ * из манифеста ElevenLabs: сцены стартуют с первой реплики акта, а не с
+ * жёстких секунд сценария.
  */
 export const TikTokVideo: FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
 
+  const s2Start = realStart("n2", 10);
+  const s3Start = realStart("s1", 22);
+  const s5Start = realStart("v1", 51);
+
   let scene: ReactElement;
 
-  if (t < 10) {
+  if (t < s2Start) {
     scene = <SceneOne t={t} />;
-  } else if (t < 22) {
+  } else if (t < s3Start) {
     scene = <SceneTwo t={t} />;
   } else if (t < S4_START) {
     scene = <SceneThree t={t} />;
-  } else if (t < 51) {
+  } else if (t < s5Start) {
     scene = <SceneFour t={toNominal4(t)} />;
   } else {
     scene = <SceneFive t={t} />;
@@ -35,7 +40,7 @@ export const TikTokVideo: FC = () => {
       {scene}
       <Grade />
       <Grain />
-      {t < 10 || t >= 51 ? <Scanlines /> : null}
+      {t < s2Start || t >= s5Start ? <Scanlines /> : null}
       <Captions />
       <AudioMix />
     </AbsoluteFill>
