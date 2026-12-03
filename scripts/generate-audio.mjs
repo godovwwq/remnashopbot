@@ -29,9 +29,24 @@ if (!["all", "voice", "sfx", "music"].includes(MODE)) {
   process.exit(1);
 }
 
-const episodePath = path.join(ROOT, "src", "episode.json");
-const manifestPath = path.join(ROOT, "src", "manifest.json");
+const EPISODE = process.env.EPISODE ?? "ep1";
+if (!["ep0", "ep1"].includes(EPISODE)) {
+  console.error(`Неизвестный EPISODE "${EPISODE}". Допустимо: ep0, ep1.`);
+  process.exit(1);
+}
+
+// ep1 — прежние пути (его звук уже в кеше); ep0 — отдельная папка и манифест.
+const episodePath =
+  EPISODE === "ep0"
+    ? path.join(ROOT, "src", "ep0", "episode.json")
+    : path.join(ROOT, "src", "episode.json");
+const manifestPath =
+  EPISODE === "ep0"
+    ? path.join(ROOT, "src", "ep0", "manifest.json")
+    : path.join(ROOT, "src", "manifest.json");
+const AUDIO = EPISODE === "ep0" ? "audio-ep0" : "audio";
 const episode = JSON.parse(await readFile(episodePath, "utf8"));
+const TOTAL = episode.totalSeconds ?? 60;
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 manifest.warnings = [];
 
@@ -192,7 +207,7 @@ async function generateVoice() {
 
   for (const line of sorted) {
     const spec = episode.voices[line.speaker];
-    const file = `audio/voice/${line.id}.mp3`;
+    const file = `${AUDIO}/voice/${line.id}.mp3`;
     const start = Math.max(line.at, previousEnd + line.gap);
     const old = previous.get(line.id);
     let duration;
@@ -234,9 +249,15 @@ async function generateVoice() {
   }
 
   manifest.voice = result;
-  const overrun = result.find((item) => item.end > 59.5);
+  const overrun = result.find((item) => item.end > TOTAL - 0.5);
   if (overrun) {
-    warn(`реплика ${overrun.id} заканчивается на ${overrun.end.toFixed(1)} с: ролик длится 60 с`);
+    warn(`реплика ${overrun.id} заканчивается на ${overrun.end.toFixed(1)} с: ролик длится ${TOTAL} с`);
+  }
+  for (const item of result) {
+    const planned = episode.lines.find((entry) => entry.id === item.id)?.at ?? item.start;
+    if (item.start - planned > 1.5) {
+      warn(`реплика ${item.id} сдвинулась на ${(item.start - planned).toFixed(1)} с позже плана: сократите текст предыдущей`);
+    }
   }
 }
 
@@ -246,7 +267,7 @@ async function generateSfx() {
   const result = [];
 
   for (const spec of episode.sfx) {
-    const file = `audio/sfx/${spec.id}.mp3`;
+    const file = `${AUDIO}/sfx/${spec.id}.mp3`;
 
     if (!FORCE && exists(file)) {
       console.log(`= ${spec.id}: уже есть`);
@@ -292,7 +313,7 @@ async function generateSfx() {
 /* ------------------------------ МУЗЫКА ------------------------------ */
 
 async function generateMusic() {
-  const file = "audio/music/score.mp3";
+  const file = `${AUDIO}/music/score.mp3`;
 
   if (!FORCE && exists(file)) {
     console.log("= музыка уже есть");
@@ -300,7 +321,7 @@ async function generateMusic() {
     return;
   }
 
-  console.log("+ музыка (5 частей, 60 с)");
+  console.log("+ музыка");
   const plan = {
     chunks: episode.music.chunks.map((chunk) => ({
       text: chunk.text,

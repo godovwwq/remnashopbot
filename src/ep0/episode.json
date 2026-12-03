@@ -1,0 +1,105 @@
+{
+  "totalSeconds": 106,
+  "voices": {
+    "narrator": {
+      "label": "Рассказчик",
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "fallback": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.4,
+      "similarity": 0.75
+    },
+    "hero": {
+      "label": "Призрак",
+      "voiceId": "auto:male-young",
+      "fallback": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.35,
+      "similarity": 0.75
+    },
+    "state": {
+      "label": "Куратор",
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "fallback": "onwK4e9ZLuTAKqWW03F9",
+      "stability": 0.75,
+      "similarity": 0.8
+    },
+    "viewer": {
+      "label": "Голос зрителя",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "fallback": "EXAVITQu4vr4xnSDxMaL",
+      "stability": 0.3,
+      "similarity": 0.75
+    }
+  },
+  "lines": [
+    { "id": "n0", "speaker": "narrator", "at": 0.8, "gap": 0.3, "tags": "[low, grave, ominous, cinematic trailer voice]", "text": "Через четырнадцать секунд он совершит ошибку. Единственную в жизни." },
+    { "id": "n1", "speaker": "narrator", "at": 6.0, "gap": 0.3, "tags": "[low, quiet, a hint of irony]", "text": "А началось всё с двухсот четырнадцати рублей." },
+    { "id": "n2", "speaker": "narrator", "at": 9.7, "gap": 0.3, "tags": "[low, sad, calm]", "text": "Ему было двадцать один. Он умел понимать чужие системы. Но никому это было не нужно." },
+    { "id": "h1", "speaker": "hero", "at": 16.6, "gap": 0.3, "inner": true, "tags": "[whispers, tired, introspective, close to the microphone]", "text": "Пять дней. Потом — улица." },
+    { "id": "n3", "speaker": "narrator", "at": 19.4, "gap": 0.3, "tags": "[low, curious, building intrigue]", "text": "Однажды ночью он нашёл закрытый форум. Вход — только через задачу." },
+    { "id": "n4", "speaker": "narrator", "at": 25.0, "gap": 0.3, "tags": "[low, impressed, confident]", "text": "Другие решали её сутки. Он — три минуты." },
+    { "id": "n5", "speaker": "narrator", "at": 28.6, "gap": 0.3, "tags": "[low, ominous, slow]", "text": "Три правила. Третье — главное." },
+    { "id": "n6", "speaker": "narrator", "at": 31.3, "gap": 0.3, "tags": "[low, fast, matter of fact]", "text": "Страницы в соцсетях. Сайты маленьких магазинов. Заказ за заказом." },
+    { "id": "h2", "speaker": "hero", "at": 36.8, "gap": 0.3, "inner": true, "tags": "[whispers, self-justifying, quiet]", "text": "Это не воровство. Это просто работа." },
+    { "id": "n7", "speaker": "narrator", "at": 40.3, "gap": 0.3, "tags": "[low, intense, rising curiosity]", "text": "Но платили копейки. И он решил взломать сам форум." },
+    { "id": "h3", "speaker": "hero", "at": 44.6, "gap": 0.3, "inner": true, "tags": "[whispers, focused, thrilled]", "text": "Одна дыра — и вся база у меня." },
+    { "id": "n8", "speaker": "narrator", "at": 47.3, "gap": 0.3, "tags": "[low, ominous, reveal]", "text": "Четыре тысячи участников. И заказчик семнадцать — без имени." },
+    { "id": "n9", "speaker": "narrator", "at": 52.8, "gap": 0.3, "tags": "[low, grave, slow, tension]", "text": "Утром у подъезда стояла чёрная машина. Тонированная. Без номеров." },
+    { "id": "s0", "speaker": "state", "at": 58.8, "gap": 0.3, "tags": "[cold, flat, emotionless, behind a closed door]", "text": "Призрак. Открывай." },
+    { "id": "n10", "speaker": "narrator", "at": 60.6, "gap": 0.3, "tags": "[low, grave, ominous]", "text": "Они знали его ник. Семь часов дороги." },
+    { "id": "n11", "speaker": "narrator", "at": 64.0, "gap": 0.3, "tags": "[low, mysterious, slow]", "text": "Закрытая база. Сюда попадают только избранные." },
+    { "id": "s1", "speaker": "state", "at": 68.1, "gap": 0.3, "tags": "[cold, slow, flat, emotionless, authority]", "text": "Ты вошёл в нашу сеть за девятнадцать минут. Нам такие нужны." },
+    { "id": "h4", "speaker": "hero", "at": 73.2, "gap": 0.3, "tags": "[calm, guarded, defiant]", "text": "Я не работаю на других." },
+    { "id": "s2", "speaker": "state", "at": 75.2, "gap": 0.3, "tags": "[cold, slow, flat, emotionless, authority]", "text": "Миллион. Сегодня." },
+    { "id": "h5", "speaker": "hero", "at": 76.9, "gap": 0.3, "tags": "[quiet, resigned, a long pause before speaking]", "text": "Ладно. Я согласен." },
+    { "id": "n12", "speaker": "narrator", "at": 78.8, "gap": 0.3, "tags": "[low, fast, building momentum, cinematic trailer voice]", "text": "Банки. Биржа. Сеть магазинов. Сеть ресторанов. Каждый взлом — чище предыдущего." },
+    { "id": "n13", "speaker": "narrator", "at": 86.8, "gap": 0.3, "tags": "[low, grave, slow]", "text": "Три года. Ни одного следа. Потому что он помнил правило номер три." },
+    { "id": "s3", "speaker": "state", "at": 92.4, "gap": 0.3, "tags": "[cold, slow, flat, emotionless, authority]", "text": "Последняя цель. Клиринг страны. После неё — свобода." },
+    { "id": "n14", "speaker": "narrator", "at": 96.6, "gap": 0.3, "tags": "[low, dark, whispering, tragic]", "text": "Одна секунда. Без маски." },
+    { "id": "v1", "speaker": "viewer", "at": 101.3, "gap": 0.3, "tags": "[energetic, confident, speaking directly to the audience]", "text": "Ты бы согласился на миллион? Пиши в комментариях." }
+  ],
+  "sfx": [
+    { "id": "heartbeat_hook", "at": 0, "duration": 8, "gainDb": -15, "prompt": "Slow deep heartbeat thump, sub heavy, dark cinematic tension" },
+    { "id": "timer_ticks", "at": 0.3, "duration": 5, "gainDb": -20, "prompt": "Sharp electronic clock ticks, one per second, tense countdown" },
+    { "id": "glitch_freeze", "at": 7.7, "duration": 0.8, "gainDb": -6, "prompt": "Sharp glitch stutter with a tape stop and digital freeze, cinematic transition" },
+    { "id": "rain_room", "at": 8, "duration": 11, "loop": true, "gainDb": -26, "prompt": "Quiet apartment at night, rain on a window, faint fridge hum, lonely" },
+    { "id": "phone_buzz", "at": 15.4, "duration": 1.2, "gainDb": -8, "prompt": "Phone vibrating once on a wooden table, short buzz, message notification" },
+    { "id": "keys", "at": 19.6, "times": [19.6, 31.3, 40.6], "duration": 3.5, "gainDb": -15, "prompt": "Fast mechanical keyboard typing in a quiet room, focused" },
+    { "id": "access_ok", "at": 25.1, "duration": 1.2, "gainDb": -8, "prompt": "Short electronic access granted confirmation beep, dark cyberpunk" },
+    { "id": "rule_hit", "at": 28.6, "times": [28.6, 29.5, 30.3], "duration": 0.8, "gainDb": -6, "prompt": "Short dark cinematic stinger hit with a digital glitch, one punchy impact" },
+    { "id": "order_ping", "at": 32.4, "times": [32.4, 34.8, 36.9], "duration": 0.8, "gainDb": -9, "prompt": "Short digital cash register ping with a soft glitch, money received notification" },
+    { "id": "stamp_paid", "at": 38.5, "duration": 0.8, "gainDb": -4, "prompt": "Rubber stamp hitting paper, punchy thud, satisfying" },
+    { "id": "breach_scan", "at": 41.0, "duration": 3.6, "gainDb": -14, "prompt": "Hacking progress sounds, rapid data scanning bleeps, cascading digital, tense" },
+    { "id": "root_access", "at": 44.6, "duration": 1.3, "gainDb": -5, "prompt": "Deep digital unlock thud with a rising glitch, access granted, cinematic" },
+    { "id": "db_whoosh", "at": 47.2, "duration": 1.4, "gainDb": -10, "prompt": "Fast data scroll whoosh, rapid digital paging, sci-fi interface" },
+    { "id": "sting_017", "at": 50.0, "duration": 2.2, "gainDb": -6, "prompt": "Low ominous sting, single dissonant synth note with sub drop, mystery reveal" },
+    { "id": "dawn_street", "at": 52.5, "duration": 6, "loop": true, "gainDb": -24, "prompt": "Quiet early morning city street, distant birds, faint wind, a car engine idling softly" },
+    { "id": "car_arrive", "at": 53.0, "duration": 3.5, "gainDb": -10, "prompt": "Large heavy car slowly arriving on asphalt and stopping, engine idle, tires, door shutting" },
+    { "id": "knock", "at": 58.0, "syncLine": "s0", "syncOffset": -0.9, "duration": 1.6, "gainDb": -3, "prompt": "Three heavy knocks on a metal apartment door, ominous, close" },
+    { "id": "car_ride", "at": 60.6, "duration": 6, "loop": true, "gainDb": -17, "prompt": "Inside a moving car on a highway at night, steady road noise, low engine rumble, muffled" },
+    { "id": "garage_gate", "at": 63.8, "duration": 3, "gainDb": -11, "prompt": "Underground parking garage, car slowly rolling in, echoing, heavy gate opening" },
+    { "id": "elevator", "at": 65.0, "duration": 3.2, "gainDb": -11, "prompt": "Elevator descending deep underground, low mechanical hum, ding, doors opening" },
+    { "id": "base_tone", "at": 67.0, "duration": 9, "loop": true, "gainDb": -26, "prompt": "Underground facility room tone, distant server hum, ventilation, cold and sterile" },
+    { "id": "contract_slide", "at": 74.9, "syncLine": "s2", "syncOffset": -0.3, "duration": 1, "gainDb": -9, "prompt": "Paper contract sliding across a metal table, soft scrape" },
+    { "id": "million_hit", "at": 75.3, "syncLine": "s2", "syncOffset": 0, "duration": 1.6, "gainDb": -3, "prompt": "Deep sub bass impact with a metallic ring, heavy cinematic hit" },
+    { "id": "pen_sign", "at": 77.2, "syncLine": "h5", "syncOffset": 0.2, "duration": 1.2, "gainDb": -8, "prompt": "Pen signing a paper, quick scratch of ink, close microphone" },
+    { "id": "stamp_signed", "at": 78.3, "syncLine": "h5", "syncEdge": "end", "syncOffset": -0.05, "duration": 0.8, "gainDb": -3, "prompt": "Heavy stamp thud, ominous, cinematic impact" },
+    { "id": "montage_whoosh", "at": 78.8, "times": [78.8, 80.7, 82.6, 84.5], "duration": 0.9, "gainDb": -9, "prompt": "Fast cinematic whoosh transition with a digital tail" },
+    { "id": "montage_hit", "at": 79.0, "times": [79.0, 80.9, 82.8, 84.7], "duration": 0.7, "gainDb": -7, "prompt": "Short punchy digital impact, glitchy bass hit" },
+    { "id": "riser_final", "at": 90.5, "duration": 10, "gainDb": -15, "prompt": "Slowly building tension riser with rising pitch, sub drone and heartbeat, cinematic thriller finale" },
+    { "id": "node_down", "at": 96.3, "duration": 1.2, "gainDb": -4, "prompt": "Sharp alarm buzzer and electronic failure sound, red alert, short" },
+    { "id": "enter_key", "at": 98.6, "duration": 0.6, "gainDb": -4, "prompt": "Single mechanical keyboard Enter key press, heavy and close" },
+    { "id": "trace_alarm", "at": 99.3, "duration": 1.3, "gainDb": -5, "prompt": "Cold digital alarm beeping, security trace detected, urgent" },
+    { "id": "hit_cut", "at": 100.5, "duration": 1.5, "gainDb": -2, "prompt": "Massive deep cinematic impact then dead silence, sub drop" }
+  ],
+  "music": {
+    "chunks": [
+      { "label": "00:00-00:08 Hook", "text": "[Hook] Instrumental. Dark pulsing dread, low heartbeat bass, cold synth texture.", "duration_ms": 8000, "positive_styles": ["dark ambient", "cyber thriller", "dread", "low synth pulse", "instrumental"], "negative_styles": ["vocals", "lyrics", "happy"] },
+      { "label": "00:08-00:19 Lonely", "text": "[Verse] Instrumental. Lonely cold ambient, sparse piano-like tones, empty room, hopeless.", "duration_ms": 11000, "positive_styles": ["cold ambient", "lonely", "minimal", "sad atmosphere", "instrumental"], "negative_styles": ["vocals", "lyrics", "drums", "happy"] },
+      { "label": "00:19-00:40 Digital forum", "text": "[Build] Instrumental. Digital underground pulse, 105 BPM, glitchy percussion, curious and hungry.", "duration_ms": 21000, "positive_styles": ["dark electronic", "glitch", "105 BPM", "cyber thriller", "instrumental"], "negative_styles": ["vocals", "lyrics", "happy", "acoustic"] },
+      { "label": "00:40-01:02 Breach and car", "text": "[Tension] Instrumental. Tense hacking drive building to a reveal, then a quiet cold dawn dread.", "duration_ms": 22500, "positive_styles": ["electronic thriller", "tension", "pulsing bass", "dawn dread", "instrumental"], "negative_styles": ["vocals", "lyrics", "happy"] },
+      { "label": "01:02-01:16 Black site", "text": "[Dread] Instrumental. Underground black site, deep drone, sterile metallic air, authority.", "duration_ms": 14000, "positive_styles": ["dark ambient", "deep drone", "sterile", "ominous", "instrumental"], "negative_styles": ["vocals", "lyrics", "drums", "happy"] },
+      { "label": "01:16-01:26 Heist montage", "text": "[Drive] Instrumental. Slick heist montage, driving bass, 130 BPM, confident and cold.", "duration_ms": 10000, "positive_styles": ["heist", "electronic", "130 BPM", "driving bass", "instrumental"], "negative_styles": ["vocals", "lyrics", "soft"] },
+      { "label": "01:26-01:46 Finale", "text": "[Climax] Instrumental. Rising riser and accelerating pulse into a sudden total silence.", "duration_ms": 19500, "positive_styles": ["cinematic riser", "accelerating pulse", "thriller finale", "instrumental"], "negative_styles": ["vocals", "lyrics", "happy"] }
+    ]
+  }
+}

@@ -10,10 +10,11 @@ on:
   push:
     branches: [prizrak-ep01]
     paths:
-      - "src/**"
-      - "scripts/**"
-      - "package.json"
       - ".github/workflows/render.yml"
+      - "src/episode.json"
+      - "src/scenes_a.tsx"
+      - "src/scenes_b.tsx"
+      - "src/Video.tsx"
 
 concurrency:
   group: render-episode

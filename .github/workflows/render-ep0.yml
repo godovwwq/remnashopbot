@@ -1,0 +1,100 @@
+name: Render episode 0
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_audio:
+        description: "Перегенерировать весь звук (тратит кредиты ElevenLabs)"
+        type: boolean
+        default: false
+  push:
+    branches: [prizrak-ep01]
+    paths:
+      - "src/ep0/**"
+      - "src/Root.tsx"
+      - "scripts/generate-audio.mjs"
+      - "scripts/make-score-ep0.mjs"
+      - ".github/workflows/render-ep0.yml"
+
+concurrency:
+  group: render-episode-0
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      # Типы не блокируют сборку (Remotion собирает через esbuild), но ошибки
+      # видны в логе — их проще поймать здесь, чем после часа рендера.
+      - name: Type check (non-blocking)
+        continue-on-error: true
+        run: npx tsc --noEmit
+
+      # Звук кешируется по тексту сценария эпизода 0: правки монтажа не тратят кредиты.
+      - name: Restore generated audio
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/audio-ep0
+            src/ep0/manifest.json
+          key: audio-ep0-${{ hashFiles('src/ep0/episode.json') }}
+
+      - name: Generate voice, sfx and music
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE: ep0
+          FORCE: ${{ inputs.force_audio && '1' || '0' }}
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then
+            echo "::error::Нет секрета ELEVENLABS_API_KEY. Без него ролик соберётся без озвучки и саунд-дизайна, поэтому сборка остановлена."
+            exit 1
+          fi
+          node scripts/generate-audio.mjs all
+
+      # Music API ElevenLabs требует платный тариф: ставится синтезированный трек.
+      - name: Procedural score fallback
+        run: node scripts/make-score-ep0.mjs
+
+      - name: Review stills
+        run: |
+          mkdir -p out
+          npx remotion still src/index.ts Episode0 out/e0-hook.png --frame=60
+          npx remotion still src/index.ts Episode0 out/e0-floor.png --frame=700
+          npx remotion still src/index.ts Episode0 out/e0-forum.png --frame=1500
+          npx remotion still src/index.ts Episode0 out/e0-orders.png --frame=2100
+          npx remotion still src/index.ts Episode0 out/e0-breach.png --frame=2800
+          npx remotion still src/index.ts Episode0 out/e0-car.png --frame=3400
+          npx remotion still src/index.ts Episode0 out/e0-base.png --frame=4400
+          npx remotion still src/index.ts Episode0 out/e0-montage.png --frame=4900
+          npx remotion still src/index.ts Episode0 out/e0-finale.png --frame=5700
+          npx remotion still src/index.ts Episode0 out/e0-end.png --frame=6200
+
+      - name: Render MP4 (1080x1920, 60 fps)
+        run: npx remotion render src/index.ts Episode0 out/episode-00.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prizrak-episode-00
+          path: |
+            out/episode-00.mp4
+            out/*.png
+            src/ep0/manifest.json
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-audio-ep0
+          path: public/audio-ep0
+          retention-days: 30
+          if-no-files-found: ignore
